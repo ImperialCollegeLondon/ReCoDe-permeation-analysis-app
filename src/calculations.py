@@ -133,8 +133,9 @@ def solve_constant_diffusivity_model(
     # for easier visualisation and data processing in downstream functions
     C_surface = _prepare_concentration_profile(sol)
 
-    # Calculate flux values
-    flux_values = _calculate_flux(diffusion_coeff, C_surface, dx)
+    # Rounding the interval count can change the requested spacing.
+    grid_dx = L / (Nx - 1)
+    flux_values = _calculate_flux(diffusion_coeff, C_surface, grid_dx)
 
     # Create DataFrames for the results
     df_C_surface, df_flux_values = _create_dataframes(
